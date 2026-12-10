@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "coordinate_policy": "Only points with coordinate_status=verified may be rendered. Do not infer coordinates from sales or rounded distances.",
+  "source_note": "The source data description names several campus reference points but supplies no coordinates. Public source lookup is pending network access.",
+  "universities": [
+    {
+      "university": "University of California, Davis",
+      "reference_point": "Shields Library, UC Davis Quad",
+      "latitude": null,
+      "longitude": null,
+      "coordinate_status": "unverified",
+      "coordinate_source_url": null
+    },
+    {
+      "university": "The Pennsylvania State University",
+      "reference_point": "Campus reference point not named in the data description",
+      "latitude": null,
+      "longitude": null,
+      "coordinate_status": "unverified",
+      "coordinate_source_url": null
+    },
+    {
+      "university": "The University of Iowa",
+      "reference_point": "Old Capitol, University of Iowa",
+      "latitude": null,
+      "longitude": null,
+      "coordinate_status": "unverified",
+      "coordinate_source_url": null
+    },
+    {
+      "university": "The University of North Carolina at Chapel Hill",
+      "reference_point": "Old Well, UNC Chapel Hill",
+      "latitude": null,
+      "longitude": null,
+      "coordinate_status": "unverified",
+      "coordinate_source_url": null
+    },
+    {
+      "university": "Purdue University",
+      "reference_point": "Engineering Fountain, Purdue University",
+      "latitude": null,
+      "longitude": null,
+      "coordinate_status": "unverified",
+      "coordinate_source_url": null
+    },
+    {
+      "university": "University of Florida",
+      "reference_point": "Century Tower, University of Florida",
+      "latitude": null,
+      "longitude": null,
+      "coordinate_status": "unverified",
+      "coordinate_source_url": null
+    },
+    {
+      "university": "University of Georgia",
+      "reference_point": "Campus reference point not named in the data description",
+      "latitude": null,
+      "longitude": null,
+      "coordinate_status": "unverified",
+      "coordinate_source_url": null
+    },
+    {
+      "university": "University of Illinois Urbana-Champaign",
+      "reference_point": "Foellinger Auditorium, Illinois Main Quad",
+      "latitude": null,
+      "longitude": null,
+      "coordinate_status": "unverified",
+      "coordinate_source_url": null
+    },
+    {
+      "university": "University of Michigan",
+      "reference_point": "The Diag, University of Michigan",
+      "latitude": null,
+      "longitude": null,
+      "coordinate_status": "unverified",
+      "coordinate_source_url": null
+    },
+    {
+      "university": "University of Virginia",
+      "reference_point": "Campus reference point not named in the data description",
+      "latitude": null,
+      "longitude": null,
+      "coordinate_status": "unverified",
+      "coordinate_source_url": null
+    },
+    {
+      "university": "University of Wisconsin-Madison",
+      "reference_point": "Bascom Hill, University of Wisconsin-Madison",
+      "latitude": null,
+      "longitude": null,
+      "coordinate_status": "unverified",
+      "coordinate_source_url": null
+    }
+  ]
+}
