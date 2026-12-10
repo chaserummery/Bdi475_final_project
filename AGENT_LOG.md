@@ -1,13 +1,7 @@
 # Agent log
 
-Add a dated entry each time you work with your AI coding agent, with the newest entry at the bottom. Each entry records what you asked the agent, what it produced, and what you checked or changed. Paste your key prompts in exactly as you typed them. Include at least one time the agent got something wrong, and how you caught it.
+## 2026-12-10: Initial RADIUS implementation
 
-Copy this outline for each entry:
-
-```markdown
-## YYYY-MM-DD: What you worked on
-
-- **Asked:** "Paste your prompt here."
-- **Agent produced:** What it made or changed.
-- **Checked or changed:** How you checked it, and what you fixed.
-```
+- **Asked:** "Work in my existing GitHub repository named `Bdi475_final_project`. Keep the repository name and existing deployment configuration unchanged. The public-facing website brand should be RADIUS, with the subtitle \"College-Town Housing Intelligence.\" Inspect the existing files, dataset, documentation, and GitHub Pages workflow before implementation. Do not create another repository."
+- **Agent produced:** Replaced the starter page with a responsive static analytics website; added interactive exploration, map and charts, Q1–Q10 calculations, methods and insight sections, and a reproducible Python validation script. Updated project documentation and retained the existing Pages workflow and dataset files.
+- **Checked or changed:** Read the full project brief, `AGENTS.md`, dataset description, CSV fields and sample rows, README, agent log, and Pages workflow first. Recomputed fixed questions from all 35,442 CSV rows with Python and wrote boundary and missing-data assertions. The Athens Q2 explanation was checked against its raw records, including the $81,510,000 record. Checked the Python calculations and edge assertions, `node --check`, and a Chromium run of all 10 question panels, non-default Q7–Q10 inputs, URL restoration, feature-unknown filtering, reset, light mode, and a 390px mobile viewport (no horizontal overflow or JavaScript errors). The map CDN was unreachable from this test environment; a visible fallback and attribution are provided. Campus landmark coordinates are not included in the source, so the map does not invent campus pins or distance rings.
