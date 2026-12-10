@@ -1,31 +1,64 @@
-<!DOCTYPE html>
-<!-- A placeholder from the Home Sales template. Replace this file with your site's first page. -->
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Under construction</title>
-  <!-- An empty icon, so the browser doesn't log an error looking for favicon.ico -->
-  <link rel="icon" href="data:,">
-  <style>
-    :root { color-scheme: light dark; }
-    body {
-      max-width: 40rem;
-      margin: 0 auto;
-      padding: 3rem 1rem;
-      font-family: system-ui, sans-serif;
-      line-height: 1.5;
-    }
-    footer { margin-top: 3rem; font-size: 0.875rem; opacity: 0.75; }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore historical home sales and compare college-town housing markets with RADIUS.">
+<title>RADIUS — College-Town Housing Intelligence</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main>
-    <h1>This site is under construction</h1>
-    <p>It will show findings from the College-town home sales dataset.</p>
-  </main>
-  <footer>
-    <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
-  </footer>
-</body>
-</html>
+<div class="shell">
+<aside class="rail" aria-label="Main navigation">
+  <a class="brand" href="#overview" aria-label="RADIUS overview"><span class="brand-mark">R</span><span class="brand-name">RADIUS</span><small>COLLEGE-TOWN<br>HOUSING INTELLIGENCE</small></a>
+  <div class="rail-label">WORKSPACE</div>
+  <nav class="nav">
+    <a href="#overview" class="nav-link active"><i>01</i>Overview</a><a href="#explore" class="nav-link"><i>02</i>Explore</a><a href="#research" class="nav-link"><i>03</i>Market research</a><a href="#buyer" class="nav-link"><i>04</i>Buyer intelligence</a><a href="#compare" class="nav-link"><i>05</i>Compare</a><a href="#insights" class="nav-link"><i>06</i>Insights</a><a href="#methods" class="nav-link"><i>07</i>Data &amp; methods</a>
+  </nav>
+  <div class="rail-bottom"><span class="live-dot"></span><span>DATASET V1.0</span><button id="themeToggle" class="theme-toggle" aria-label="Switch color theme" title="Switch color theme">◐</button></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="crumb"><span>RADIUS</span><b>/</b><span id="sectionCrumb">OVERVIEW</span></div><div class="top-status"><span>HISTORICAL SALES</span><span class="status-divider"></span><span>DATA THROUGH 2026</span></div></header>
+<div id="loading" class="loading"><span class="spinner"></span><span>Loading 35,442 recorded sales…</span></div>
+<div id="app" hidden>
+<section id="overview" class="page-section">
+  <div class="section-kicker">MARKET MONITOR <span>•</span> 01 / 07</div>
+  <div class="headline-row"><div><h1>College-town housing,<br><em>mapped with precision.</em></h1><p class="lede">A research terminal for historical home sales around 11 major university campuses.</p></div><a class="button button-accent" href="#explore">Open property explorer <span>↗</span></a></div>
+  <div class="metrics" id="overviewMetrics"></div>
+  <div class="overview-grid"><article class="panel map-preview-panel"><div class="panel-head"><div><div class="eyebrow">GEOGRAPHIC DISTRIBUTION</div><h2>Markets in the dataset</h2></div><a href="#explore" class="text-link">Explore map ↗</a></div><div id="overviewMap" class="overview-map"></div><div class="map-foot"><span><b class="dot teal"></b> Sale locations</span><span>11 campus areas / 18 cities</span></div></article>
+  <article class="panel ranking-panel"><div class="panel-head"><div><div class="eyebrow">PRICE LEADERS</div><h2>Highest city medians</h2></div><span class="unit-tag">VALID PRICE · MEDIAN</span></div><div id="overviewRank" class="rank-list"></div><div class="note-line">Sales from $10,000 through $5,000,000. All figures from the full dataset.</div></article></div>
+  <div class="trend-strip"><div class="eyebrow">READOUT</div><p id="overviewReadout"></p></div>
+</section>
+<section id="explore" class="page-section"><div class="section-kicker">PROPERTY INTELLIGENCE <span>•</span> 02 / 07</div><div class="section-title-row"><div><h1>Explore sales</h1><p class="lede">Filter 35,442 historical transactions. Select a point or result to inspect the recorded property.</p></div><button id="resetFilters" class="button button-quiet">Reset filters <span>↺</span></button></div>
+<div class="explorer-layout"><aside class="filter-panel panel"><div class="panel-head"><div><div class="eyebrow">SEARCH PARAMETERS</div><h2>Refine market</h2></div></div>
+<label class="field-label" for="fCampus">Campus area</label><select id="fCampus"><option value="">All campus areas</option></select>
+<label class="field-label" for="fCity">City / state</label><select id="fCity"><option value="">All cities</option></select>
+<div class="field-label">Sale year</div><div class="year-chips" id="yearChips"></div>
+<label class="field-label" for="fBeds">Bedrooms <span class="muted">minimum</span></label><select id="fBeds"><option value="">Any</option></select>
+<div class="field-label range-head">Sale price <span id="priceReadout" class="range-value"></span></div><div class="range-inputs"><input id="priceMin" type="number" aria-label="Minimum sale price" placeholder="Min $"><input id="priceMax" type="number" aria-label="Maximum sale price" placeholder="Max $"></div>
+<label class="field-label" for="fSqft">Living area <span class="muted">sq ft · range</span></label><div class="dual-range" data-range="sqft"><input type="range" id="sqftLo" min="0" max="6000" value="0"><input type="range" id="sqftHi" min="0" max="6000" value="6000"></div><div class="range-inputs"><input id="sqftMin" type="number" min="0" placeholder="Min sqft"><input id="sqftMax" type="number" min="0" placeholder="Max sqft"></div>
+<label class="field-label" for="fDistance">Distance to campus <span class="muted">miles</span></label><div class="dual-range"><input type="range" id="distLo" min="0" max="16" step="0.1" value="0"><input type="range" id="distHi" min="0" max="16" step="0.1" value="16"></div><div class="range-inputs"><input id="distMin" type="number" min="0" step="0.1" placeholder="Min mi"><input id="distMax" type="number" min="0" step="0.1" placeholder="Max mi"></div>
+<label class="field-label" for="fYearBuilt">Year built</label><select id="fYearBuilt"><option value="">Any year</option><option value="1900-1949">1900–1949</option><option value="1950-1979">1950–1979</option><option value="1980-1999">1980–1999</option><option value="2000-2019">2000–2019</option><option value="2020-2026">2020–2026</option></select>
+<div class="field-label">Property features <span class="muted">unknown kept distinct</span></div><div id="featureFilters" class="feature-filters"></div>
+<div class="filter-foot">All records preserved. Map shows only sales with coordinates; summary counts include missing coordinates.</div></aside>
+<div class="map-workspace"><div class="map-toolbar"><div class="result-count"><b id="exploreCount">—</b><span>matching recorded sales</span></div><div class="map-tools"><label for="sortBy">Sort</label><select id="sortBy"><option value="sale_date">Sale date</option><option value="sale_price">Sale price</option><option value="miles_to_campus">Campus distance</option><option value="living_area_sqft">Living area</option><option value="days">Days on market</option></select><button id="sortDirection" class="icon-button" title="Toggle sort direction" aria-label="Toggle sort direction">↓</button></div></div>
+<div id="exploreMap" class="explore-map" aria-label="Map of filtered historical home sales"></div><div class="map-legend"><span><b class="dot teal"></b> Sale</span><span><b class="dot blue"></b> Cluster count</span><span><b class="dot yellow"></b> Selected sale</span><span class="map-attribution-note">Map © OpenStreetMap contributors · © CARTO</span></div>
+<div class="results-summary" id="resultsSummary"></div>
+<div class="results-grid"><article class="results-list-wrap panel"><div class="panel-head"><div><div class="eyebrow">MATCHING RECORDS</div><h2>Sales <span id="listCount"></span></h2></div><span class="small-note">Top 250 shown</span></div><div id="resultsList" class="results-list"></div></article>
+<article class="detail-wrap panel"><div id="propertyDetail" class="property-detail empty-detail"><div class="eyebrow">PROPERTY RECORD</div><div class="detail-placeholder">Select a map point or sale to inspect the recorded details.</div></div></article></div>
+<div class="panel table-panel"><div class="panel-head"><div><div class="eyebrow">TABULAR VIEW</div><h2>Sortable sales register</h2></div><span class="small-note">First 500 matching records</span></div><div class="table-scroll"><table id="salesTable"><thead><tr><th><button data-sort="city">Market <span></span></button></th><th><button data-sort="sale_date">Sale date <span></span></button></th><th><button data-sort="sale_price">Price <span></span></button></th><th><button data-sort="beds">Beds <span></span></button></th><th><button data-sort="living_area_sqft">Area <span></span></button></th><th><button data-sort="miles_to_campus">Campus mi <span></span></button></th></tr></thead><tbody id="tableBody"></tbody></table></div></div>
+</div></div></section>
+<section id="research" class="page-section"><div class="section-kicker">FIXED RESEARCH <span>•</span> 03 / 07</div><div class="section-title-row"><div><h1>Market research</h1><p class="lede">Q1–Q6 use the full dataset and the specified question scope. Explorer filters never alter these results.</p></div><span class="scope-pill">FULL DATASET · FIXED SCOPE</span></div><div id="researchGrid" class="research-grid"></div></section>
+<section id="buyer" class="page-section"><div class="section-kicker">DECISION SUPPORT <span>•</span> 04 / 07</div><h1>Buyer intelligence</h1><p class="lede">Q7–Q10 recalculate from their own controls. Each question has an independent scope.</p><div id="buyerGrid" class="buyer-grid"></div></section>
+<section id="compare" class="page-section"><div class="section-kicker">MARKET RELATIVE VIEW <span>•</span> 05 / 07</div><h1>Compare markets</h1><p class="lede">Compare like-for-like summaries using valid-price sales. No market is labeled objectively better.</p><div class="panel compare-panel"><div class="compare-controls"><label>Geography<select id="compareLevel"><option value="city">City / state</option><option value="campus">Campus area</option></select></label><label>Market A<select id="compareA"></select></label><label>Market B<select id="compareB"></select></label></div><div id="compareResult"></div></div></section>
+<section id="insights" class="page-section"><div class="section-kicker">QUALITY &amp; REFLECTION <span>•</span> 06 / 07</div><h1>Insights</h1><p class="lede">P1 reports a measured data-quality issue. P2 is intentionally left for your own experience.</p><div class="insight-grid"><article class="panel insight-card"><div class="eyebrow">P1 · DATA QUALITY</div><h2>Price outliers change what “average” means</h2><div id="p1Text" class="prose"></div><div id="p1Chart" class="chart"></div></article><article class="panel insight-card"><div class="eyebrow">P2 · CODING-AGENT REFLECTION</div><h2>Your comparison, in your words</h2><div class="draft-callout">DRAFT SPACE · COMPLETE AFTER REVIEW</div><p class="prose">Write 150–300 words comparing your experience using a coding agent with working in a pandas or SQL Jupyter notebook. Include real examples from this project: what the agent accelerated, what you had to verify or correct, and how the two workflows differed for you. This section is a prompt, not a claim about your personal experience.</p><textarea id="reflectionDraft" rows="7" placeholder="Add your own reflection after reviewing the project. This draft stays in this browser unless you save it yourself."></textarea><div class="small-note">This field is not transmitted or saved by RADIUS.</div></article></div></section>
+<section id="methods" class="page-section"><div class="section-kicker">TRANSPARENCY <span>•</span> 07 / 07</div><h1>Data &amp; methods</h1><p class="lede">A transparent record of what the data can support, and how each number is defined.</p><div class="method-grid" id="methodsGrid"></div></section>
+<footer><div class="footer-brand">RADIUS <span>COLLEGE-TOWN HOUSING INTELLIGENCE</span></div><p>Historical completed sales · Dataset version 1.0 · Collected March 2026</p><p>© 2026 University of Illinois-Deloitte Foundation Center for Business Emerging Technologies</p></footer>
+</div></main></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script><script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script><script src="app.js"></script>
+</body></html>
